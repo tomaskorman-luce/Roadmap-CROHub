@@ -61,6 +61,8 @@
   .rel-n { font-family:"Raleway",Arial,sans-serif; font-size:11.5px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:var(--ink-3); }
   .rel-date { display:block; margin-top:6px; border:1px solid transparent; background:transparent; border-radius:6px; font-family:"Raleway",Arial,sans-serif; font-weight:800; font-size:17px; color:var(--navy); padding:2px 4px; margin-left:-4px; }
   .rel-date:hover { border-color:var(--line); background:#fff; }
+  .rel-date { cursor:pointer; }
+  .rel-date::-webkit-calendar-picker-indicator { display:none; }
   .rel[data-relopen] { cursor:pointer; transition:border-color .15s, box-shadow .15s, background .15s; }
   .rel[data-relopen]:hover { border-color:var(--orange); background:#f7f4ec; box-shadow:0 8px 22px rgba(20,33,58,.10); }
   /* al pasar por encima de un elemento interior (tarjeta, fecha, añadir), la release deja de resaltarse */
@@ -354,6 +356,17 @@ const BASE_PLAN = {
      "cat": "IA",
      "effort": "L",
      "desc": "Asistente para consultar el Hub y sus datos en lenguaje natural."
+    },
+    {
+     "id": "znxz44w",
+     "name": "Comentarios internos",
+     "cat": "",
+     "link": "",
+     "jira": "",
+     "status": "Pendiente",
+     "dur": null,
+     "desc": "Comentarios internos para tener un registro del historial de los cambios en los tests",
+     "notes": ""
     }
    ]
   },
@@ -649,6 +662,7 @@ $('rform').addEventListener('submit', () => {
   if (nw && nw !== r.date) { const delta = Math.round((D(nw) - D(r.date))/864e5); after(r).forEach(x => x.date = addD(x.date, delta)); r.date = nw; }
   S.rels.sort((a,b) => a.date.localeCompare(b.date)); save(); render();
 });
+document.addEventListener('click', (e) => { if (e.target.classList && e.target.classList.contains('rel-date')) { try { e.target.showPicker(); } catch(_) {} } }); // sin icono: un clic en el campo abre el selector de fecha
 document.addEventListener('keydown', (e) => { const c = e.key === 'Enter' && e.target.classList && e.target.classList.contains('card') && e.target.dataset.edit; if (c) openEdit(c); });
 $('cascade').onchange = (e) => { S.cascade = e.target.checked; save(); };
 $('rCancel').onclick = () => $('rdlg').close();
