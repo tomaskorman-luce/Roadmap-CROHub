@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRO Hub · Roadmap de mejoras 2027 — Luce Innovative Technologies</title>
+<link rel="icon" type="image/png" href="https://assets-manager.abtasty.com/1c94758205a046f98bb061ac07249edb/account/logi-icon-1024x1024.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#1A3760; --navy-dark:#12284a; --orange:#FBB040; --orange-soft:#FFF3E6; --lilac:#C6BBE4;
+    --ink:#14213a; --ink-2:#4a556b; --ink-3:#7c8599; --line:#e4e3dd; --paper:#fcfbf8; --card:#fff;
+    --ok:#2e7d5b; --ok-soft:#e5f3ec;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Lato",Arial,sans-serif; font-size:15.5px; line-height:1.55; }
+  h1,h2,h3 { font-family:"Raleway",Arial,sans-serif; margin:0; color:var(--navy); }
+  button,input,select,textarea { font:inherit; color:inherit; }
+  .wrap { max-width:1240px; margin:0 auto; padding:36px 24px 72px; }
+
+  header.hero { background:var(--navy); color:#fff; border-radius:18px; padding:34px 40px; position:relative; overflow:hidden; }
+  header.hero::after { content:""; position:absolute; right:-60px; top:-60px; width:220px; height:220px; border-radius:50%; background:var(--orange); opacity:.16; }
+  .brand-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:26px; gap:16px; flex-wrap:wrap; }
+  .brands { display:flex; align-items:center; gap:16px; position:relative; z-index:1; }
+  .logo-luce { display:block; height:56px; width:auto; }
+  .brand-sep { width:1px; height:26px; background:rgba(255,255,255,.28); }
+  .logo-plate { display:inline-flex; align-items:center; background:#fff; border-radius:8px; padding:6px 12px; }
+  .logo-logi { display:block; height:20px; width:auto; }
+  .meta { font-size:12px; color:var(--lilac); text-align:right; line-height:1.4; position:relative; z-index:1; }
+  .eyebrow { font-family:"Raleway",Arial,sans-serif; font-size:16px; font-weight:800; letter-spacing:2.6px; text-transform:uppercase; color:var(--lilac); margin-bottom:8px; }
+  header.hero h1 { color:#fff; font-size:30px; line-height:1.2; letter-spacing:-.3px; }
+  header.hero p.sub { color:#e6ebf5; max-width:620px; margin:12px 0 0; }
+  .hero-rule { height:4px; background:linear-gradient(90deg,var(--orange) 0 60%,var(--lilac) 60% 100%); border-radius:0 0 18px 18px; margin:0 20px; }
+
+  .toolbar { display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin:28px 0 8px; }
+  .toolbar .grow { flex:1; }
+  .field { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2); font-weight:700; }
+  .field select,.field input { border:1px solid var(--line); border-radius:8px; padding:6px 10px; background:#fff; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .seg button { border:0; background:none; padding:6px 16px; font-family:"Raleway",Arial,sans-serif; font-weight:800; font-size:13px; color:var(--ink-2); cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--navy); color:#fff; }
+  .btn { display:inline-flex; align-items:center; gap:6px; padding:8px 18px; border-radius:999px; border:0; background:var(--orange); font-family:"Raleway",Arial,sans-serif; font-weight:800; font-size:13px; color:var(--navy); box-shadow:0 2px 6px rgba(20,33,58,.15); cursor:pointer; transition:background .15s,color .15s; }
+  .btn:hover { background:var(--navy); color:#fff; }
+  .btn.ghost { background:#fff; border:1px solid var(--line); box-shadow:none; }
+  .btn.ghost:hover { border-color:var(--orange); background:var(--orange-soft); color:var(--navy); }
+  .btn.danger:hover { background:#b3261e; color:#fff; }
+  :focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+
+  .progress { display:flex; align-items:center; gap:12px; margin:10px 0 24px; font-size:13px; color:var(--ink-2); font-weight:700; }
+  .bar { flex:1; max-width:340px; height:8px; background:var(--line); border-radius:99px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:linear-gradient(90deg,var(--orange),var(--lilac)); width:0; transition:width .3s; }
+
+  /* calendario */
+  .board { display:flex; gap:16px; overflow-x:auto; padding:6px 2px 20px; align-items:flex-start; scroll-snap-type:x proximity; }
+  .rel { flex:0 0 280px; scroll-snap-align:start; background:#f4f2ec; border:1px solid var(--line); border-radius:14px; padding:14px; }
+  .rel.today { border-color:var(--orange); box-shadow:0 0 0 2px var(--orange-soft); }
+  .rel.over { background:var(--orange-soft); border-color:var(--orange); }
+  .rel-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:12px; }
+  .rel-n { font-family:"Raleway",Arial,sans-serif; font-size:11.5px; font-weight:800; letter-spacing:1.8px; text-transform:uppercase; color:var(--ink-3); }
+  .rel-date { display:block; margin-top:6px; border:1px solid transparent; background:transparent; border-radius:6px; font-family:"Raleway",Arial,sans-serif; font-weight:800; font-size:17px; color:var(--navy); padding:2px 4px; margin-left:-4px; }
+  .rel-date:hover { border-color:var(--line); background:#fff; }
+  .rel[data-relopen] { cursor:pointer; transition:border-color .15s, box-shadow .15s, background .15s; }
+  .rel[data-relopen]:hover { border-color:var(--orange); background:#f7f4ec; box-shadow:0 8px 22px rgba(20,33,58,.10); }
+  /* al pasar por encima de un elemento interior (tarjeta, fecha, añadir), la release deja de resaltarse */
+  .rel[data-relopen]:hover:has(.card:hover, .add:hover, .rel-date:hover) { border-color:var(--line); background:#f4f2ec; box-shadow:none; }
+  .rel.today[data-relopen]:hover:has(.card:hover, .add:hover, .rel-date:hover) { border-color:var(--orange); box-shadow:0 0 0 2px var(--orange-soft); }
+  .ico { border:0; background:none; cursor:pointer; color:var(--ink-3); border-radius:6px; width:28px; height:28px; font-size:16px; }
+  .ico:hover { background:#fff; color:var(--navy); }
+  .badge-today { font-size:10.5px; font-weight:900; letter-spacing:1px; text-transform:uppercase; background:var(--orange); color:var(--navy); border-radius:99px; padding:1px 8px; margin-left:6px; vertical-align:middle; }
+  .drop { min-height:60px; display:flex; flex-direction:column; gap:10px; }
+  .empty { font-size:13px; color:var(--ink-3); text-align:center; padding:18px 6px; border:1.5px dashed var(--line); border-radius:10px; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 16px 14px; cursor:pointer; transition:transform .15s,box-shadow .15s,border-color .15s; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(20,33,58,.10); border-color:var(--orange); }
+  .card.dragging { opacity:.4; }
+  .card.done { background:var(--ok-soft); }
+  .kicker { font-family:"Raleway",Arial,sans-serif; font-size:11px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:var(--ink-3); padding-left:10px; border-left:4px solid var(--orange); }
+  .card h3 { font-size:16.5px; line-height:1.25; margin:0 0 6px; }
+  .card p { margin:0 0 10px; color:var(--ink-2); font-size:13.5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .chip { font-size:11.5px; font-weight:900; border-radius:99px; padding:2px 10px; background:#eceaf5; color:var(--navy); }
+  .chip.st-curso { background:var(--orange-soft); color:#8a5a00; }
+  .chip.st-hecho { background:var(--ok); color:#fff; }
+  .card .edit { margin-left:auto; }
+  .add { width:100%; margin-top:10px; border:1.5px dashed var(--line); background:none; border-radius:10px; padding:8px; cursor:pointer; color:var(--ink-3); font-weight:700; }
+  .add:hover { border-color:var(--orange); color:var(--navy); background:#fff; }
+  .newrel { flex:0 0 200px; align-self:stretch; min-height:120px; border:1.5px dashed var(--lilac); border-radius:14px; background:none; cursor:pointer; color:var(--navy); font-family:"Raleway",Arial,sans-serif; font-weight:800; }
+  .newrel:hover { background:#fff; border-color:var(--orange); }
+
+  /* releases: filas de 4 (3/2/1 según ancho), misma altura, mes encima de las tarjetas */
+  .board { display:block; overflow:visible; padding:6px 0 10px; }
+  .rgrid { display:grid; grid-auto-rows:1fr; gap:26px; }
+  .rrow { display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .mhead,.rcards { display:grid; grid-template-columns:repeat(var(--per,4),minmax(0,1fr)); gap:16px; }
+  .rcards { flex:1; grid-auto-rows:1fr; }
+  .mm { display:flex; align-items:baseline; gap:8px; font-family:"Raleway",Arial,sans-serif; font-weight:800; font-size:19px; color:var(--navy); text-transform:capitalize; padding-left:10px; border-left:4px solid var(--orange); line-height:1.15; border-bottom:0; }
+  .mm span { font-size:13px; color:var(--ink-3); }
+  .rcards .rel { flex:none; width:auto; display:flex; flex-direction:column; scroll-snap-align:none; }
+  .rcards .drop { flex:1; }
+  .rcards .drop .card { flex:1; display:flex; flex-direction:column; }
+  .rcards .drop .card .chips { margin-top:auto; }
+  .board .newrel { display:block; flex:none; width:100%; min-height:56px; margin-top:20px; }
+
+  /* lista */
+  .list { display:none; }
+  body.v-list .board, body.v-gantt .board { display:none; }
+  .gantt { display:none; overflow:auto; border:1px solid var(--line); border-radius:14px; background:#fff; max-height:78vh; }
+  body.v-gantt .gantt { display:block; }
+  .g-in { position:relative; }
+  .g-row { display:flex; border-top:1px solid var(--line); min-height:46px; }
+  .g-left { flex:0 0 240px; position:sticky; left:0; z-index:3; background:#fff; padding:8px 14px; border-right:1px solid var(--line); font-size:13px; line-height:1.3; }
+  .g-left b { font-family:"Raleway",Arial,sans-serif; color:var(--navy); font-size:13.5px; display:block; }
+  .g-left span { color:var(--ink-3); font-size:12px; }
+  .g-area { position:relative; flex:none; }
+  .g-head { position:sticky; top:0; z-index:5; background:var(--navy); color:#fff; border-top:0; }
+  .g-head .g-left { background:var(--navy); color:#fff; display:flex; align-items:center; font-family:"Raleway",Arial,sans-serif; font-weight:800; z-index:6; border-right-color:rgba(255,255,255,.2); }
+  .g-mon,.g-wk { position:absolute; white-space:nowrap; overflow:hidden; font-size:11.5px; padding:3px 6px; border-left:1px solid rgba(255,255,255,.18); }
+  .g-mon { top:0; height:26px; font-family:"Raleway",Arial,sans-serif; font-weight:800; text-transform:capitalize; font-size:12.5px; }
+  .g-wk { top:26px; height:30px; color:#dfe6f3; border-top:1px solid rgba(255,255,255,.12); line-height:1.15; }
+  .g-wk small { display:block; opacity:.7; font-size:10.5px; }
+  .g-head .g-area { height:56px; }
+  .g-grid { position:absolute; inset:0; background-image:repeating-linear-gradient(90deg, transparent 0 calc(var(--wk) - 1px), #efede6 calc(var(--wk) - 1px) var(--wk)); }
+  .g-today { position:absolute; top:0; bottom:0; width:2px; background:#b3261e; z-index:2; }
+  .g-bar { position:absolute; top:11px; height:24px; border-radius:99px; border:0; padding:0 10px; display:flex; align-items:center; font-size:12px; font-weight:700; color:var(--navy); background:var(--lilac); overflow:hidden; white-space:nowrap; cursor:pointer; z-index:1; }
+  .g-bar:hover { box-shadow:0 4px 12px rgba(20,33,58,.25); }
+  .g-bar { cursor:grab; touch-action:none; user-select:none; }
+  .g-bar:active { cursor:grabbing; }
+  .g-rs { position:absolute; left:0; top:0; bottom:0; width:9px; cursor:ew-resize; background:rgba(20,55,96,.22); }
+  .g-rs:hover { background:rgba(20,55,96,.45); }
+  .g-ms { cursor:grab; touch-action:none; }
+  .g-left[data-edit] { cursor:pointer; }
+  .g-left[data-edit]:hover b { text-decoration:underline; }
+  .r-it { display:flex; justify-content:space-between; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:8px 12px; background:#fff; }
+  .r-it b { font-family:"Raleway",Arial,sans-serif; color:var(--navy); font-size:14px; }
+  .r-list { display:grid; gap:8px; }
+  .r-sub { font-family:"Raleway",Arial,sans-serif; font-size:11.5px; font-weight:800; letter-spacing:1.6px; text-transform:uppercase; color:var(--ink-3); }
+  .g-bar.curso { background:repeating-linear-gradient(135deg,var(--orange) 0 8px,#fcc66a 8px 16px); border:2px solid #d98e12; }
+  .g-bar.hecho { background:#8fd1b0; }
+  .g-ms { position:absolute; top:15px; width:16px; height:16px; background:var(--navy); transform:rotate(45deg); border-radius:3px; z-index:1; margin-left:-8px; }
+  .g-ml { position:absolute; top:14px; font-size:11px; font-weight:800; color:var(--navy); z-index:1; white-space:nowrap; margin-left:14px; }
+  .g-leg { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--ink-2); padding:8px 14px; border-top:1px solid var(--line); background:#fbfaf6; position:sticky; left:0; }
+  body.v-list .list { display:block; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:14px; }
+  th { text-align:left; font-family:"Raleway",Arial,sans-serif; font-size:11.5px; letter-spacing:1.6px; text-transform:uppercase; color:var(--ink-3); background:#f4f2ec; padding:10px 14px; }
+  td { padding:12px 14px; border-top:1px solid var(--line); vertical-align:top; }
+  td b { font-family:"Raleway",Arial,sans-serif; color:var(--navy); }
+
+  dialog { border:0; border-radius:16px; padding:0; width:min(560px,94vw); box-shadow:0 20px 60px rgba(20,33,58,.3); }
+  dialog::backdrop { background:rgba(20,33,58,.5); }
+  .dlg-h { background:var(--navy); color:#fff; padding:18px 24px; font-family:"Raleway",Arial,sans-serif; font-weight:800; font-size:18px; border-bottom:4px solid var(--orange); }
+  form.dlg { padding:20px 24px 22px; display:grid; gap:14px; grid-template-columns:1fr 1fr; }
+  form.dlg label { display:grid; gap:4px; font-size:12.5px; font-weight:700; color:var(--ink-2); }
+  form.dlg .full { grid-column:1/-1; }
+  form.dlg input,form.dlg select,form.dlg textarea { border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:#fff; font-weight:400; color:var(--ink); }
+  form.dlg textarea { min-height:70px; resize:vertical; }
+  .dlg-actions { grid-column:1/-1; display:flex; gap:10px; justify-content:flex-end; margin-top:4px; }
+  .dlg-actions .sp { margin-right:auto; }
+
+  .note { margin-top:30px; font-size:12.5px; color:var(--ink-3); }
+  footer { margin-top:30px; text-align:center; font-size:12px; color:var(--ink-3); }
+  .toast { position:fixed; bottom:22px; left:50%; transform:translateX(-50%); background:var(--navy); color:#fff; padding:10px 20px; border-radius:99px; font-weight:700; font-size:13px; opacity:0; pointer-events:none; transition:opacity .2s; }
+  .toast.on { opacity:1; }
+
+  @media (max-width:680px) {
+    .wrap { padding:20px 14px 48px; }
+    header.hero { padding:26px 22px; }
+    header.hero h1 { font-size:24px; }
+    .meta { text-align:left; }
+    .logo-luce { height:44px; }
+    .board { flex-direction:column; overflow:visible; }
+    .rel,.newrel { flex:none; width:100%; }
+    form.dlg { grid-template-columns:1fr; }
+    table,thead,tbody,tr,th,td { display:block; }
+    thead { display:none; }
+    td { border-top:0; padding:4px 14px; }
+    tr { border-top:1px solid var(--line); padding:8px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="brand-row">
+      <div class="brands">
+        <img src="assets/luce_innovative_technologies_blanco.svg" alt="Luce Innovative Technologies" class="logo-luce">
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="logo-plate"><img src="assets/logitravel_logo.svg" alt="Logitravel" class="logo-logi"></span>
+      </div>
+      <div class="meta">Luce Innovative Technologies<br>Para Logitravel</div>
+    </div>
+    <div class="eyebrow">CRO Hub</div>
+    <h1>Roadmap de mejoras 2027</h1>
+    <p class="sub">Calendario de subidas de la herramienta de CRO. Arrastra las mejoras entre releases, edita fechas y contenido: todo es editable.</p>
+  </header>
+  <div class="hero-rule"></div>
+
+  <div class="toolbar">
+    <div class="field">Cadencia
+      <div class="seg" role="group" aria-label="Cadencia">
+        <button id="cadQ" aria-pressed="true">Quincenal</button>
+        <button id="cadM" aria-pressed="false">Mensual</button>
+      </div>
+    </div>
+    <div class="field">Primera subida <input type="date" id="start"></div>
+    <div class="field">Vista
+      <div class="seg" role="group" aria-label="Vista">
+        <button id="vGantt" aria-pressed="false">Gantt</button>
+        <button id="vRel" aria-pressed="true">Releases</button>
+        <button id="vList" aria-pressed="false">Lista</button>
+      </div>
+    </div>
+    <label class="field" title="Al mover la fecha de una release (en el Gantt o en su detalle), las posteriores se desplazan los mismos días"><input type="checkbox" id="cascade" checked> Mover también las siguientes</label>
+    <span class="grow"></span>
+    <button class="btn ghost" id="exp">Exportar JSON</button>
+    <button class="btn ghost" id="imp">Importar JSON</button>
+    <button class="btn ghost danger" id="reset">Restablecer</button>
+    <input type="file" id="file" accept="application/json" hidden>
+  </div>
+  <div class="progress"><span id="ptxt"></span><div class="bar"><i id="pbar"></i></div></div>
+
+  <main>
+    <div class="board" id="board"></div>
+    <div class="gantt" id="gantt"></div>
+    <div class="list" id="list"></div>
+  </main>
+  <p class="note">Los cambios se guardan en este navegador. Usa «Exportar JSON» para compartir el plan o conservar una copia. Fechas y orden son una propuesta inicial, no compromisos.</p>
+  <footer>Luce Innovative Technologies · Logitravel</footer>
+</div>
+
+<dialog id="dlg">
+  <div class="dlg-h" id="dlgTitle">Mejora</div>
+  <form class="dlg" id="form" method="dialog">
+    <label class="full">Nombre <input id="fName" required></label>
+    <label>Categoría <input id="fCat" placeholder="Ej. Datos, IA, UX…"></label>
+    <label>Enlace <input id="fLink" type="url" placeholder="https://…"></label>
+    <label class="full">Enlace a Jira <input id="fJira" type="url" placeholder="https://…atlassian.net/browse/…"></label>
+    <label>Estado <select id="fSt"><option>Pendiente</option><option>En curso</option><option>Hecho</option></select></label>
+    <label title="Duración de la barra del Gantt, que termina en la fecha de la release">Duración del desarrollo (días) <input id="fDur" type="number" min="1" max="365" placeholder="14 quincenal / 28 mensual"></label>
+    <label class="full">Descripción <textarea id="fDesc"></textarea></label>
+    <label class="full">Notas internas <textarea id="fNotes"></textarea></label>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost danger sp" id="fDel">Eliminar</button>
+      <button type="button" class="btn ghost" id="fCancel">Cancelar</button>
+      <button type="submit" class="btn" id="fSave">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="rdlg">
+  <div class="dlg-h" id="rTitle">Release</div>
+  <form class="dlg" id="rform" method="dialog">
+    <label>Fecha de subida <input id="rDate" type="date" required></label>
+    <span></span>
+    <div class="full"><div class="r-sub" style="margin-bottom:8px">Mejoras incluidas</div><div class="r-list" id="rItems"></div>
+      <button type="button" class="add" id="rAdd">+ Añadir mejora a esta release</button></div>
+    <div class="dlg-actions">
+      <button type="button" class="btn ghost danger sp" id="rDel">Eliminar release</button>
+      <button type="button" class="btn ghost" id="rCancel">Cancelar</button>
+      <button type="submit" class="btn">Guardar</button>
+    </div>
+  </form>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'crohub-roadmap-mejoras-v2';
+const D = (s) => new Date(s + 'T00:00:00');
+const iso = (d) => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const uid = () => Math.random().toString(36).slice(2,9);
+
+const DEFAULT_ITEMS = [
+  {name:'Usuarios Sintéticos', cat:'IA', effort:'L', desc:'Usuarios sintéticos para simular comportamiento y validar hipótesis antes de lanzar un test.'},
+  {name:'Pipeline/Roadmap', cat:'Visualización', effort:'M', link:'https://tomaskorman-luce.github.io/cro-roadmap/', desc:'Integrar en el Hub la vista de pipeline y roadmap de tests por funnel (ya prototipada).'},
+  {name:'MCP server / API con token', cat:'Datos', effort:'L', desc:'Acceso a los datos del Hub mediante servidor MCP o API con token.'},
+  {name:'Chatbot', cat:'IA', effort:'L', desc:'Asistente para consultar el Hub y sus datos en lenguaje natural.'},
+  {name:'Infraestructura de Backlog y Testing', cat:'Plataforma', effort:'L', desc:'Base para gestionar backlog de hipótesis y el ciclo de vida de los tests.'},
+  {name:'Informe de resultados con Wingify', cat:'Resultados', effort:'L', desc:'Rediseño del informe de resultados y nueva estructura en conexión con Wingify.'},
+  {name:'Comentarios internos', cat:'Colaboración', effort:'S', desc:'Comentarios por hipótesis y test para el equipo, con historial.'},
+  {name:'Overview en la Home', cat:'Visualización', effort:'M', desc:'Resumen de estado del programa de experimentación al entrar en el Hub.'},
+  {name:'UX Designer', cat:'IA', effort:'L', desc:'Asistente de diseño UX para proponer y maquetar variantes.'}
+];
+function addPeriod(d, mode, n) {
+  const x = new Date(d);
+  if (mode === 'M') { const day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth()+n); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth()+1, 0).getDate())); }
+  else x.setDate(x.getDate() + 14*n);
+  return x;
+}
+const BASE_PLAN = {
+ "mode": "Q",
+ "start": "2027-01-11",
+ "rels": [
+  {
+   "id": "7qfh1l8",
+   "date": "2026-12-21",
+   "items": [
+    {
+     "id": "2vo38v0",
+     "status": "Pendiente",
+     "notes": "",
+     "link": "",
+     "name": "Usuarios Sintéticos",
+     "cat": "IA",
+     "effort": "L",
+     "desc": "Usuarios sintéticos para simular comportamiento y validar hipótesis antes de lanzar un test."
+    }
+   ]
+  },
+  {
+   "id": "lvrq3sv",
+   "date": "2027-01-07",
+   "items": [
+    {
+     "id": "0efz27b",
+     "status": "Pendiente",
+     "notes": "",
+     "link": "https://tomaskorman-luce.github.io/cro-roadmap/",
+     "name": "Vista de Pipeline/Roadmap",
+     "cat": "Visualización",
+     "effort": "M",
+     "desc": "Integrar en el Hub la vista de pipeline y roadmap de tests por funnel (ya prototipada).",
+     "jira": "",
+     "dur": null
+    }
+   ],
+   "name": ""
+  },
+  {
+   "id": "eaua0nv",
+   "date": "2027-01-21",
+   "items": [
+    {
+     "id": "mm3ckes",
+     "status": "Pendiente",
+     "notes": "",
+     "link": "",
+     "name": "MCP server / API con token",
+     "cat": "Datos",
+     "effort": "L",
+     "desc": "Acceso a los datos del Hub mediante servidor MCP o API con token."
+    }
+   ]
+  },
+  {
+   "id": "fuwfs65",
+   "date": "2027-02-04",
+   "items": [
+    {
+     "id": "0jcg8fc",
+     "status": "Pendiente",
+     "notes": "",
+     "link": "",
+     "name": "Chatbot",
+     "cat": "IA",
+     "effort": "L",
+     "desc": "Asistente para consultar el Hub y sus datos en lenguaje natural."
+    }
+   ]
+  },
+  {
+   "id": "65fbfr2",
+   "date": "2027-02-18",
+   "items": [
+    {
+     "id": "xwzesb5",
+     "status": "Pendiente",
+     "notes": "Revisar la aprobación de tests con un clic, y el la definición de \"backlog\" y de \"draft\"",
+     "link": "",
+     "name": "Infraestructura de Backlog y Testing",
+     "cat": "Plataforma",
+     "effort": "L",
+     "desc": "Revisar el funcionamiento de aprobación de tests y el flujo de trabajo entre backlog y testing.",
+     "jira": "",
+     "dur": null
+    }
+   ],
+   "name": ""
+  },
+  {
+   "id": "n1excna",
+   "date": "2027-03-04",
+   "items": [
+    {
+     "id": "0t6vwss",
+     "status": "Pendiente",
+     "notes": "",
+     "link": "",
+     "name": "Informe de resultados con Wingify",
+     "cat": "Resultados",
+     "effort": "L",
+     "desc": "Rediseño del informe de resultados y nueva estructura en conexión con Wingify."
+    }
+   ]
+  },
+  {
+   "id": "l6ep5el",
+   "date": "2027-03-18",
+   "items": [
+    {
+     "id": "8f6q0wt",
+     "status": "Pendiente",
+     "notes": "",
+     "link": "",
+     "name": "Comentarios internos",
+     "cat": "Colaboración",
+     "effort": "S",
+     "desc": "Comentarios por hipótesis y test para el equipo, con historial."
+    }
+   ]
+  },
+  {
+   "id": "leb0nzi",
+   "date": "2027-04-01",
+   "items": [
+    {
+     "id": "3psyvru",
+     "status": "Pendiente",
+     "notes": "",
+     "link": "",
+     "name": "Overview en la Home",
+     "cat": "Visualización",
+     "effort": "M",
+     "desc": "Resumen de estado del programa de experimentación al entrar en el Hub."
+    }
+   ]
+  },
+  {
+   "id": "yp0lffu",
+   "date": "2027-04-15",
+   "items": [
+    {
+     "id": "det3wek",
+     "status": "Pendiente",
+     "notes": "",
+     "link": "",
+     "name": "UX Designer",
+     "cat": "IA",
+     "effort": "L",
+     "desc": "Asistente de diseño UX para proponer y maquetar variantes."
+    }
+   ]
+  }
+ ],
+ "cascade": true
+};
+function defaults() { return JSON.parse(JSON.stringify(BASE_PLAN)); }
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+if (!S || !Array.isArray(S.rels)) S = defaults();
+// las releases ya no tienen notas propias: si alguna las traía, pasan a la nota de su primera mejora
+function migrate() { S.rels.forEach(r => { if (r.notes) { const it = r.items[0]; if (it) it.notes = it.notes ? it.notes + '\n' + r.notes : r.notes; } delete r.notes; }); }
+migrate();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (s) => D(s).toLocaleDateString('es-ES', {day:'numeric', month:'short', year:'numeric'});
+const toast = (t) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); setTimeout(()=>e.classList.remove('on'), 1800); };
+const stCls = (s) => s === 'Hecho' ? 'st-hecho' : s === 'En curso' ? 'st-curso' : '';
+
+function currentRelId() { // la release vigente: la última con fecha <= hoy
+  const t = iso(new Date()); let id = null;
+  [...S.rels].sort((a,b)=>a.date.localeCompare(b.date)).forEach(r => { if (r.date <= t) id = r.id; });
+  return id;
+}
+const per = () => innerWidth > 1180 ? 4 : innerWidth > 900 ? 3 : innerWidth > 640 ? 2 : 1;
+let lastPer = per(); addEventListener('resize', () => { if (per() !== lastPer) { lastPer = per(); render(); } });
+const addD = (s, n) => { const d = D(s); d.setDate(d.getDate() + n); return iso(d); };
+const after = (r) => { const s = [...S.rels].sort((a,b) => a.date.localeCompare(b.date)); return S.cascade === false ? [] : s.slice(s.indexOf(r) + 1); };
+function render() {
+  $('start').value = S.start; $('cascade').checked = S.cascade !== false;
+  $('cadQ').setAttribute('aria-pressed', S.mode==='Q'); $('cadM').setAttribute('aria-pressed', S.mode==='M');
+  const all = S.rels.flatMap(r => r.items), done = all.filter(i => i.status==='Hecho').length;
+  $('ptxt').textContent = `${done} de ${all.length} mejoras hechas · ${S.rels.length} releases`;
+  $('pbar').style.width = all.length ? (100*done/all.length) + '%' : '0';
+  const cur = currentRelId();
+  const relHtml = (r, ri) => `
+    <section class="rel ${r.id===cur?'today':''}" data-rel="${r.id}" data-relopen="${r.id}" title="Clic para abrir la release" aria-label="Release ${ri+1}">
+      <div class="rel-head">
+        <div><div class="rel-n">Release ${ri+1}${r.id===cur?'<span class="badge-today">Vigente</span>':''}</div>
+          <input type="date" class="rel-date" value="${r.date}" data-date="${r.id}" aria-label="Fecha release ${ri+1}"></div>
+      </div>
+      <div class="drop" data-drop="${r.id}">
+        ${r.items.map(card).join('') || '<div class="empty">Suelta aquí una mejora</div>'}
+      </div>
+      <button class="add" data-add="${r.id}">+ Añadir mejora</button>
+    </section>`;
+  const n = per(); let g = '';
+  for (let i = 0; i < S.rels.length; i += n) {
+    const ch = S.rels.slice(i, i + n), ms = [];
+    ch.forEach(r => { const k = r.date.slice(0,7), l = ms[ms.length-1]; l && l.k === k ? l.c++ : ms.push({k, c:1}); });
+    g += `<div class="rrow"><div class="mhead">${ms.map(m => { const d = D(m.k + '-01'); return `<div class="mm" style="grid-column:span ${m.c}">${d.toLocaleDateString('es-ES',{month:'long'})}<span>${d.getFullYear()}</span></div>`; }).join('')}</div>
+      <div class="rcards">${ch.map((r, j) => relHtml(r, i + j)).join('')}</div></div>`;
+  }
+  $('board').innerHTML = `<div class="rgrid" style="--per:${n}">${g}</div><button class="newrel" id="newrel">+ Añadir release</button>`;
+  $('list').innerHTML = `<table><thead><tr><th>Fecha</th><th>Mejora</th><th>Categoría</th><th>Estado</th><th></th></tr></thead><tbody>` +
+    S.rels.flatMap(r => r.items.map(i => `<tr><td>${fmt(r.date)}</td><td><b>${esc(i.name)}</b><br>${esc(i.desc)}${i.jira ? ` <a class="chip" href="${esc(i.jira)}" target="_blank" rel="noopener">Jira ↗</a>` : ''}</td><td>${esc(i.cat)}</td>
+      <td><span class="chip ${stCls(i.status)}">${esc(i.status)}</span></td><td><button class="btn ghost" data-edit="${i.id}">Editar</button></td></tr>`)).join('') + '</tbody></table>';
+  renderGantt();
+}
+function card(i) {
+  return `<article class="card ${i.status==='Hecho'?'done':''}" draggable="true" data-item="${i.id}" data-edit="${i.id}" tabindex="0" title="Clic para editar · arrastra para cambiar de release">
+    <h3>${esc(i.name)}</h3>
+    ${i.desc ? `<p>${esc(i.desc)}</p>` : ''}
+    <div class="chips">${i.status!=='Pendiente' ? `<span class="chip ${stCls(i.status)}">${esc(i.status)}</span>` : ''}
+      ${i.link ? `<a class="chip" href="${esc(i.link)}" target="_blank" rel="noopener">Enlace ↗</a>` : ''}
+      ${i.jira ? `<a class="chip" href="${esc(i.jira)}" target="_blank" rel="noopener">Jira ↗</a>` : ''}</div>
+  </article>`;
+}
+function find(id) { for (const r of S.rels) { const k = r.items.findIndex(i => i.id===id); if (k>-1) return {r, k, it:r.items[k]}; } }
+
+// edición
+let editing = null;
+function openEdit(id, relId) {
+  const f = id ? find(id) : null;
+  editing = f ? {id, relId:f.r.id} : {id:null, relId};
+  const it = f ? f.it : {name:'', cat:'', link:'', jira:'', status:'Pendiente', desc:'', notes:''};
+  $('dlgTitle').textContent = f ? 'Editar mejora' : 'Nueva mejora';
+  $('fName').value=it.name; $('fCat').value=it.cat; $('fLink').value=it.link||''; $('fJira').value=it.jira||''; $('fSt').value=it.status;
+  $('fDur').value=it.dur||''; $('fDesc').value=it.desc; $('fNotes').value=it.notes||'';
+  $('fDel').style.display = f ? '' : 'none';
+  $('dlg').showModal();
+}
+$('form').addEventListener('submit', () => {
+  const v = {name:$('fName').value.trim(), cat:$('fCat').value.trim(), link:$('fLink').value.trim(), jira:$('fJira').value.trim(), status:$('fSt').value, dur:Math.max(0, parseInt($('fDur').value,10) || 0) || null, desc:$('fDesc').value.trim(), notes:$('fNotes').value.trim()};
+  if (editing.id) Object.assign(find(editing.id).it, v);
+  else S.rels.find(r => r.id===editing.relId).items.push({id:uid(), ...v});
+  save(); render(); refreshRel();
+});
+$('fCancel').onclick = () => $('dlg').close();
+$('fDel').onclick = () => { const f = find(editing.id); if (f && confirm('¿Eliminar esta mejora?')) { f.r.items.splice(f.k,1); save(); render(); refreshRel(); $('dlg').close(); } };
+
+// eventos
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-edit],[data-add],[data-delrel],#newrel'); if (!t) return;
+  if (t.dataset.edit && e.target.closest('a')) return; // los enlaces de la tarjeta se abren sin editar
+  if (t.dataset.edit) openEdit(t.dataset.edit);
+  else if (t.dataset.add) openEdit(null, t.dataset.add);
+  else if (t.dataset.delrel) { const r = S.rels.find(x => x.id===t.dataset.delrel);
+    if (confirm(r.items.length ? `Esta release tiene ${r.items.length} mejora(s) que se eliminarán. ¿Continuar?` : '¿Eliminar la release?')) { S.rels = S.rels.filter(x => x!==r); save(); render(); } }
+  else if (t.id==='newrel') { const last = S.rels[S.rels.length-1]; S.rels.push({id:uid(), date: iso(addPeriod(last ? D(last.date) : D(S.start), S.mode, 1)), items:[]}); save(); render(); }
+});
+document.addEventListener('change', (e) => {
+  const id = e.target.dataset && e.target.dataset.date; if (!id || !e.target.value) return;
+  S.rels.find(r => r.id===id).date = e.target.value;
+  S.rels.sort((a,b) => a.date.localeCompare(b.date)); save(); render();
+});
+function recalc() { S.rels.forEach((r,i) => r.date = iso(addPeriod(D(S.start), S.mode, i))); save(); render(); toast('Fechas recalculadas'); }
+$('cadQ').onclick = () => { S.mode='Q'; recalc(); };
+$('cadM').onclick = () => { S.mode='M'; recalc(); };
+$('start').onchange = (e) => { if (e.target.value) { S.start = e.target.value; recalc(); } };
+$('vRel').onclick = () => setView('rel'); $('vList').onclick = () => setView('list'); $('vGantt').onclick = () => setView('gantt');
+function setView(v) {
+  document.body.classList.toggle('v-list', v==='list'); document.body.classList.toggle('v-gantt', v==='gantt');
+  ['Rel:rel','List:list','Gantt:gantt'].forEach(p => { const [id,k] = p.split(':'); $('v'+id).setAttribute('aria-pressed', v===k); });
+  if (v==='gantt') { const t = document.querySelector('.g-today'); if (t) $('gantt').scrollLeft = Math.max(0, t.offsetLeft - 120); }
+}
+
+// Gantt
+const GPX = 12; let gMin = null;
+function renderGantt() {
+  const PX = GPX, DAY = 864e5, WK = 7*PX, sl = $('gantt').scrollLeft, st = $('gantt').scrollTop;
+  const rows = [...S.rels].sort((a,b)=>a.date.localeCompare(b.date)).flatMap((r,ri) => r.items.map(it => {
+    const end = D(r.date), dur = it.dur || (S.mode==='M' ? 28 : 14); return {r, ri, it, end, start:new Date(end.getTime() - dur*DAY), dur}; }));
+  if (!rows.length) { $('gantt').innerHTML = '<div class="empty" style="margin:20px">Aún no hay mejoras que mostrar.</div>'; return; }
+  const today = D(iso(new Date()));
+  let min = new Date(Math.min(...rows.map(x => x.start), today)), max = new Date(Math.max(...rows.map(x => x.end), today));
+  min = new Date(min.getTime() - 7*DAY); min.setDate(min.getDate() - ((min.getDay()+6)%7)); // lunes
+  max = new Date(max.getTime() + 21*DAY);
+  const days = Math.ceil((max - min)/DAY), W = days*PX, X = (d) => Math.round((d - min)/DAY)*PX;
+  const isoWeek = (d) => { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7)); return Math.ceil(((t - Date.UTC(t.getUTCFullYear(),0,1))/DAY + 1)/7); };
+  let mons = '', wks = '';
+  for (let d = new Date(min.getFullYear(), min.getMonth(), 1); d < max; d = new Date(d.getFullYear(), d.getMonth()+1, 1)) {
+    const a = Math.max(X(d), 0), nx = new Date(d.getFullYear(), d.getMonth()+1, 1), b = Math.min(X(nx), W);
+    mons += `<div class="g-mon" style="left:${a}px;width:${b-a}px">${d.toLocaleDateString('es-ES',{month:'short'}).replace('.','')} ${String(d.getFullYear()).slice(2)}</div>`;
+  }
+  for (let i = 0; i < days/7; i++) { const d = new Date(min.getTime() + i*7*DAY);
+    wks += `<div class="g-wk" style="left:${i*WK}px;width:${WK}px">S${isoWeek(d)}<small>${d.getDate()} ${d.toLocaleDateString('es-ES',{month:'short'})}</small></div>`; }
+  const tl = today >= min && today <= max ? `<div class="g-today" style="left:${X(today)}px" title="Hoy"></div>` : '';
+  const cls = (s) => s==='Hecho' ? 'hecho' : s==='En curso' ? 'curso' : '';
+  let h = `<div class="g-in" style="width:${240+W}px"><div class="g-row g-head"><div class="g-left">Mejora › release</div><div class="g-area" style="width:${W}px">${mons}${wks}</div></div>`;
+  h += rows.map(({r,ri,it,end,start,dur}) => `<div class="g-row"><div class="g-left" data-edit="${it.id}" title="Abrir la tarjeta de la mejora"><b>${esc(it.name)}</b><span>Release ${ri+1} · ${fmt(r.date)} · ${esc(it.cat||'')}</span></div>
+    <div class="g-area" style="width:${W}px;--wk:${WK}px"><div class="g-grid"></div>${tl}
+      <button class="g-bar ${cls(it.status)}" data-gmode="move" data-grel="${r.id}" data-git="${it.id}" data-st="${esc(it.status)}" style="left:${X(start)}px;width:${Math.max(dur*PX,24)}px" title="Arrastra para mover la release · borde izquierdo para cambiar la duración · clic para abrir la tarjeta de la mejora"><span class="g-rs" data-gmode="resize" data-grel="${r.id}" data-git="${it.id}"></span><span style="margin-left:8px">${esc(it.status)} · ${dur} d</span></button>
+      <i class="g-ms" data-gmode="move" data-grel="${r.id}" data-git="${it.id}" style="left:${X(end)+PX/2}px" title="Arrastra para mover la subida · clic para abrir el detalle de la release"></i><span class="g-ml" style="left:${X(end)+PX/2}px">${fmt(r.date)}</span></div></div>`).join('');
+  h += `<div class="g-leg"><span>◆ Subida (fecha de la release)</span><span>▬ Ventana de desarrollo</span><span style="color:#b3261e">│ Hoy</span><span>Pendiente · En curso (rayas) · Hecho (verde)</span></div></div>`;
+  $('gantt').innerHTML = h;
+  $('gantt').scrollLeft = sl + (gMin ? Math.round((gMin - min)/DAY)*PX : 0); $('gantt').scrollTop = st; gMin = min;
+}
+
+// arrastrar en el Gantt: mover release (barra o rombo) / cambiar duración (borde izquierdo)
+let gd = null;
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest && e.target.closest('[data-gmode]'); if (!el || e.button) return;
+  const r = S.rels.find(x => x.id===el.dataset.grel), f = find(el.dataset.git); if (!r || !f) return;
+  const area = el.closest('.g-area'), bar = area.querySelector('.g-bar'), ms = area.querySelector('.g-ms'), ml = area.querySelector('.g-ml');
+  gd = {mode:el.dataset.gmode, isMs:el.classList.contains('g-ms'), r, it:f.it, bar, ms, ml, label:bar.lastElementChild, x0:e.clientX, dx:0, moved:false, bl:parseFloat(bar.style.left), ml0:parseFloat(ms.style.left), dur:f.it.dur || (S.mode==='M'?28:14), nd:null, nDate:null,
+    fol:el.dataset.gmode==='resize' ? [] : after(r).map(x => { const g = $('gantt'), ms = [...g.querySelectorAll(`.g-ms[data-grel="${x.id}"]`)];
+      return {r:x, date:x.date, els:[...g.querySelectorAll(`.g-bar[data-grel="${x.id}"]`), ...ms, ...ms.map(m => m.nextElementSibling)].map(e => [e, parseFloat(e.style.left)])}; })};
+  try { el.setPointerCapture(e.pointerId); } catch(_) {}
+  e.preventDefault();
+});
+document.addEventListener('pointermove', (e) => {
+  if (!gd) return;
+  if (Math.abs(e.clientX - gd.x0) > 3) gd.moved = true;
+  if (!gd.moved) return;
+  const dx = Math.round((e.clientX - gd.x0)/GPX); if (dx === gd.dx) return; gd.dx = dx;
+  if (gd.mode === 'resize') {
+    gd.nd = Math.max(1, gd.dur - dx);
+    gd.bar.style.left = (gd.bl + (gd.dur - gd.nd)*GPX) + 'px'; gd.bar.style.width = Math.max(gd.nd*GPX, 24) + 'px';
+    gd.label.textContent = gd.bar.dataset.st + ' · ' + gd.nd + ' d';
+  } else {
+    const d = D(gd.r.date); d.setDate(d.getDate() + dx); gd.nDate = iso(d);
+    gd.bar.style.left = (gd.bl + dx*GPX) + 'px'; gd.ms.style.left = gd.ml.style.left = (gd.ml0 + dx*GPX) + 'px'; gd.ml.textContent = fmt(gd.nDate);
+    gd.fol.forEach(f => f.els.forEach(([e,l]) => { e.style.left = (l + dx*GPX) + 'px'; if (e.classList.contains('g-ml')) e.textContent = fmt(addD(f.date, dx)); }));
+  }
+});
+function endDrag(e, cancel) {
+  if (!gd) return; const g = gd; gd = null;
+  if (!g.moved) { if (!cancel) g.isMs ? openRel(g.r.id) : openEdit(g.it.id); return; }
+  if (!cancel) {
+    if (g.mode === 'resize' && g.nd) { g.it.dur = g.nd; toast('Duración: ' + g.nd + ' días'); }
+    else if (g.nDate) { g.fol.forEach(f => f.r.date = addD(f.date, g.dx)); g.r.date = g.nDate; S.rels.sort((a,b) => a.date.localeCompare(b.date));
+      toast(g.fol.length ? `Release y ${g.fol.length} posteriores movidas ${g.dx>0?'+':''}${g.dx} días` : 'Release movida al ' + fmt(g.nDate)); }
+    save();
+  }
+  render();
+}
+document.addEventListener('pointerup', (e) => endDrag(e, false));
+document.addEventListener('pointercancel', (e) => endDrag(e, true));
+
+// detalle de release
+let relEd = null;
+function openRel(id) {
+  const r = S.rels.find(x => x.id===id); if (!r) return; relEd = id;
+  $('rTitle').textContent = 'Release ' + (S.rels.indexOf(r)+1);
+  $('rDate').value = r.date;
+  refreshRel(true); $('rdlg').showModal();
+}
+function refreshRel(force) {
+  if (!relEd || (!force && !$('rdlg').open)) return;
+  const r = S.rels.find(x => x.id===relEd); if (!r) { $('rdlg').close(); return; }
+  $('rItems').innerHTML = r.items.map(i => `<div class="r-it"><div><b>${esc(i.name)}</b><br>${i.status!=='Pendiente' ? `<span class="chip ${stCls(i.status)}">${esc(i.status)}</span>` : ''}${i.jira ? ` <a class="chip" href="${esc(i.jira)}" target="_blank" rel="noopener">Jira ↗</a>` : ''}</div>
+    <button type="button" class="btn ghost" data-edit="${i.id}">Editar</button></div>`).join('') || '<div class="empty">Esta release no tiene mejoras todavía.</div>';
+}
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-relopen]'); if (t && !e.target.closest('[data-edit],[data-add],input,button,a')) openRel(t.dataset.relopen); });
+$('rform').addEventListener('submit', () => {
+  const r = S.rels.find(x => x.id===relEd); if (!r) return;
+  const nw = $('rDate').value;
+  if (nw && nw !== r.date) { const delta = Math.round((D(nw) - D(r.date))/864e5); after(r).forEach(x => x.date = addD(x.date, delta)); r.date = nw; }
+  S.rels.sort((a,b) => a.date.localeCompare(b.date)); save(); render();
+});
+document.addEventListener('keydown', (e) => { const c = e.key === 'Enter' && e.target.classList && e.target.classList.contains('card') && e.target.dataset.edit; if (c) openEdit(c); });
+$('cascade').onchange = (e) => { S.cascade = e.target.checked; save(); };
+$('rCancel').onclick = () => $('rdlg').close();
+$('rAdd').onclick = () => openEdit(null, relEd);
+$('rDel').onclick = () => { const r = S.rels.find(x => x.id===relEd); if (r && confirm(r.items.length ? `Se eliminarán la release y sus ${r.items.length} mejora(s). ¿Continuar?` : '¿Eliminar la release?')) { S.rels = S.rels.filter(x => x!==r); save(); render(); $('rdlg').close(); } };
+
+
+// arrastrar y soltar
+let dragId = null;
+document.addEventListener('dragstart', (e) => { const c = e.target.closest && e.target.closest('.card'); if (!c) return; dragId = c.dataset.item; c.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain', dragId); });
+document.addEventListener('dragend', () => { dragId = null; document.querySelectorAll('.dragging,.over').forEach(x => x.classList.remove('dragging','over')); });
+document.addEventListener('dragover', (e) => { const r = e.target.closest && e.target.closest('.rel'); if (!r || !dragId) return; e.preventDefault(); document.querySelectorAll('.over').forEach(x => x!==r && x.classList.remove('over')); r.classList.add('over'); });
+document.addEventListener('drop', (e) => {
+  const r = e.target.closest && e.target.closest('.rel'); if (!r || !dragId) return; e.preventDefault();
+  const f = find(dragId); const dest = S.rels.find(x => x.id===r.dataset.rel); if (!f || !dest) return;
+  const before = e.target.closest('.card'); f.r.items.splice(f.k,1);
+  const idx = before && before.dataset.item !== dragId ? dest.items.findIndex(i => i.id===before.dataset.item) : -1;
+  idx > -1 ? dest.items.splice(idx,0,f.it) : dest.items.push(f.it);
+  save(); render();
+});
+
+// exportar / importar / restablecer
+$('exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S,null,2)], {type:'application/json'})); a.download = 'roadmap-mejoras-crohub.json'; a.click(); URL.revokeObjectURL(a.href); };
+$('imp').onclick = () => $('file').click();
+$('file').onchange = async (e) => { const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); if (!Array.isArray(j.rels)) throw 0; S = j; migrate(); save(); render(); toast('Plan importado'); } catch(_) { alert('El fichero no es un plan válido.'); }
+  e.target.value=''; };
+$('reset').onclick = () => { if (confirm('Se perderán los cambios y se restaurará el plan inicial. ¿Continuar?')) { S = defaults(); save(); render(); } };
+
+render(); setView('rel');
+</script>
+</body>
+</html>
